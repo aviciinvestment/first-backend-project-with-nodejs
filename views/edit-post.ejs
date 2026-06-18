@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("includes/head") %>
+  <body>
+    <%- include("includes/header") %>
+    <main>
+      
+        <form action="/edit-post/<%=post.id  %>" method="POST">
+
+            <% errors.forEach(error => { %>
+                <p class = "notice"><%= error %></p>
+            <% }) %>
+            
+        <fieldset>
+          <legend>Edit Existing post</legend>
+          <label for="title"><small>Title</small></label>
+          <input
+          value="<%= post.title %>"
+            type="text"
+            name="title"
+            id="title"
+            required
+            autocomplete="off"
+          />
+
+          <label for="body"><small>Content</small></label>
+          <textarea name="body" id="body" required><%= post.body %></textarea>
+
+          <br />
+          <button>Save Changes </button>
+        </fieldset>
+        </form>
+      
+    </main>
+    <%- include("includes/footer") %>
+  </body>
+</html>

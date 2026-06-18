@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include("includes/head") %>
+  <body>
+    <%- include("includes/header") %>
+    <main>
+     
+        <form action="/register" method="POST">
+
+            <% errors.forEach(error => { %>
+                <p class = "notice"><%= error %></p>
+            <% }) %>
+        <fieldset>
+          <legend>Create an account</legend>
+          <label for="username"><small>Username</small></label>
+          <input
+            type="text"
+            name="username"
+            id="username"
+            required
+            autocomplete="off"
+          />
+
+          <label for="password"><small>Password</small></label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            required
+            autocomplete="off"
+          />
+
+          <br />
+          <button>Sign up</button>  
+        </fieldset>
+        </form>
+    
+    </main>
+    <%- include("includes/footer") %>
+  </body>
+</html>
